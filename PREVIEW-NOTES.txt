@@ -1,0 +1,48 @@
+PS Circle / PS ADV — 2018 website, static preview
+==================================================
+
+This is Sameh's old agency site (ps circle), converted from PHP to plain HTML so it
+can be opened without a web server. Open index.html in a browser to start.
+
+What was done
+- 26 PHP pages were converted to .html: the header and footer includes were inlined
+  into each page, and all remaining PHP code was removed.
+- index.html (the one-page home) is kept as it was; only its links to .php pages were
+  changed to .html so they open.
+- Every internal link that pointed at a .php page now points at the matching .html page.
+  The logo and "Home" links land on index.html.
+- CSS, JS, fonts, images and the gallery folders are unchanged and use the same
+  relative paths as the original.
+
+What does not work without PHP (markup kept as it was in 2018)
+- Contact form: it posts to sendmail.php, which no longer exists. Nothing is sent.
+- Twitter feed on the home page (api/tweet.php) does not load.
+- The Tawk.to chat widget and the Google Analytics tag still call out to those
+  services; they do nothing useful here.
+- The Fiverr seller widget returns 404 from Fiverr.
+
+Server files left out of this preview
+- api/ (the PHP Twitter library and its config file, which contains old Twitter API
+  keys), sendmail.php, header.php, footer.php, and the stray js/typo_graphy.php copy.
+- Hosting leftovers: .htaccess, empty .htpasswds / logs / .well-known folders,
+  .DS_Store files, fonts/index.html.
+
+Known broken bits carried over from 2018 (not caused by the conversion)
+- css/bootstrap.min.css points at Glyphicon font files that were never in the export.
+- css/owl.carousel.css points at grabbing.png, which is missing.
+- index.html has a QR image pointing at psadv.net (domain no longer resolves) and a
+  fallback path images/qr.png that is also missing.
+- blog.html and single-post.html are the template's demo blog pages: they link to a
+  single.html that was never in the export, and to js/jquery.scrollUp.min.js, missing too.
+  They are not linked from the site's navigation.
+
+External resources
+- The four theme stylesheets and two theme scripts that used to load from etree.com.sa
+  are now copied into vendor/etree/ and the pages load them from there, so nothing
+  depends on that server.
+- The remaining CDNs load over https: cdnjs (bootstrap, slick, slicknav, owl, wow),
+  maxcdn font-awesome, code.jquery.com, fonts.googleapis.com and maps.google.com.
+- Outbound <a> links and the schema.org metadata still use http; those are not
+  resources and are not blocked.
+
+Converted from the Drive export "ps circle.zip" (286 entries, 2018).
